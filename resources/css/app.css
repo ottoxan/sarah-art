@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Reem Kufi', 'El Messiri', serif;
+    --font-heading: 'El Messiri', 'Reem Kufi', serif;
+
+    --color-ink: #0B0E11;
+    --color-ink-deep: #07090b;
+    --color-card: #13171D;
+    --color-card-hover: #191E26;
+    --color-blush: #E8B4B8;
+    --color-blush-hover: #F2C7CB;
+    --color-blush-dark: #C98A90;
+    --color-pearl: #F5F3EF;
+    --color-teal-accent: #5E9494;
+    --color-teal-light: #7FB8B8;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    background-color: #0B0E11;
+    color: #F5F3EF;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    direction: rtl;
+}
+
+/* Luxury Flower Background Texture Overlay */
+.flower-bg-layer {
+    background-image: url('/images/flower-bg.jpg');
+    background-repeat: repeat;
+    background-size: 520px;
+    opacity: 0.09;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Subtle corner ambient glow */
+.ambient-glow-tl {
+    background: radial-gradient(circle at top right, rgba(94, 148, 148, 0.15) 0%, transparent 60%);
+}
+
+.ambient-glow-br {
+    background: radial-gradient(circle at bottom left, rgba(232, 180, 184, 0.12) 0%, transparent 60%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B0E11;
+}
+::-webkit-scrollbar-thumb {
+    background: #232A33;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #E8B4B8;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: rgba(19, 23, 29, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(245, 243, 239, 0.08);
+}
+
+.glass-panel-glow {
+    background: rgba(19, 23, 29, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(232, 180, 184, 0.2);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 25px -5px rgba(232, 180, 184, 0.08);
+}
+
+/* Animation utilities */
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseSubtle {
+    0%, 100% { opacity: 0.9; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.02); }
+}
+
+.animate-float {
+    animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+    animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+/* Starfield & Celestial Sparkle Animations */
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.75) rotate(0deg);
+        filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.2));
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(45deg);
+        filter: drop-shadow(0 0 8px rgba(232, 180, 184, 0.8)) drop-shadow(0 0 14px rgba(127, 184, 184, 0.5));
+    }
+}
+
+@keyframes starGlow {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.9);
+    }
+    50% {
+        opacity: 0.95;
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 10px rgba(245, 243, 239, 0.9));
+    }
+}
+
+@keyframes shootingStar {
+    0% {
+        transform: translateX(0) translateY(0) rotate(-35deg) scaleX(0);
+        opacity: 0;
+    }
+    10% {
+        transform: translateX(-40px) translateY(25px) rotate(-35deg) scaleX(1);
+        opacity: 1;
+    }
+    30% {
+        transform: translateX(-240px) translateY(150px) rotate(-35deg) scaleX(1.8);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateX(-400px) translateY(250px) rotate(-35deg) scaleX(0.2);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(-400px) translateY(250px) rotate(-35deg) scaleX(0);
+        opacity: 0;
+    }
+}
+
+.star-sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: starTwinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0s);
+}
+
+.shooting-star-line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(232, 180, 184, 0.9), rgba(127, 184, 184, 0.6), transparent);
+    filter: drop-shadow(0 0 4px #E8B4B8);
+    transform-origin: left center;
+    animation: shootingStar 9s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+    pointer-events: none;
+}
