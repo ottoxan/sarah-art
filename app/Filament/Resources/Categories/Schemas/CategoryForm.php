@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\Categories\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
@@ -17,7 +17,17 @@ class CategoryForm
             ->components([
                 Section::make('Category & Collection Details')
                     ->description('Manage display information and spotlight card banner for this collection')
+                    ->columns(2)
+                    ->columnSpanFull()
                     ->schema([
+                        FileUpload::make('image')
+                            ->label('Cover / Showcase Image')
+                            ->image()
+                            ->directory('categories')
+                            ->disk('public')
+                            ->imageEditor()
+                            ->columnSpanFull(),
+
                         TextInput::make('name')
                             ->label('Category Name (Arabic)')
                             ->required()
@@ -55,20 +65,12 @@ class CategoryForm
                             ->numeric()
                             ->default(0),
 
-                        FileUpload::make('image')
-                            ->label('Cover / Showcase Image')
-                            ->image()
-                            ->directory('categories')
-                            ->disk('public')
-                            ->imageEditor()
-                            ->columnSpanFull(),
-
                         Textarea::make('description')
                             ->label('Collection Description')
                             ->rows(3)
                             ->placeholder('Brief poetic description of this collection')
                             ->columnSpanFull(),
-                    ])->columns(2),
+                    ]),
             ]);
     }
 }

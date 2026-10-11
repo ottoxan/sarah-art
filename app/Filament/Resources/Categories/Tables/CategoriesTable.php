@@ -19,7 +19,7 @@ class CategoriesTable
             ->columns([
                 ImageColumn::make('image')
                     ->label('Cover')
-                    ->state(fn (Category $record): string => $record->image_url)
+                    ->state(fn (Category $record): string => url($record->image_url))
                     ->circular(),
 
                 TextColumn::make('name')

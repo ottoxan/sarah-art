@@ -3,11 +3,11 @@
 namespace App\Filament\Resources\Artworks\Schemas;
 
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class ArtworkForm
@@ -19,6 +19,15 @@ class ArtworkForm
                 Section::make('Core Artwork Details')
                     ->description('Essential details required for the artwork display')
                     ->schema([
+                        FileUpload::make('image')
+                            ->label('Artwork Image')
+                            ->image()
+                            ->directory('artworks')
+                            ->disk('public')
+                            ->imageEditor()
+                            ->columnSpanFull()
+                            ->required(),
+
                         TextInput::make('name')
                             ->label('Artwork Name (Arabic)')
                             ->required()
@@ -37,19 +46,7 @@ class ArtworkForm
                             ->numeric()
                             ->prefix('SAR'),
 
-                        FileUpload::make('image')
-                            ->label('Artwork Image')
-                            ->image()
-                            ->directory('artworks')
-                            ->disk('public')
-                            ->imageEditor()
-                            ->required(),
-                    ])->columns(2),
 
-                Section::make('Optional Details')
-                    ->collapsible()
-                    ->collapsed()
-                    ->schema([
                         TextInput::make('name_en')
                             ->label('English Name')
                             ->maxLength(255),
@@ -67,7 +64,8 @@ class ArtworkForm
                             ->label('Display Order')
                             ->numeric()
                             ->default(0),
-                    ])->columns(2),
+                    ])->columns(2)->columnSpanFull(),
+
             ]);
     }
 }

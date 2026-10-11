@@ -60,3 +60,30 @@ test('authenticated admin can access categories resource', function () {
 
     $response->assertStatus(200);
 });
+
+test('authenticated admin can access artwork create and edit pages', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->create();
+    $artwork = Artwork::factory()->create(['category_id' => $category->id]);
+
+    $this->actingAs($user)
+        ->get('/admin/artworks/create')
+        ->assertStatus(200);
+
+    $this->actingAs($user)
+        ->get("/admin/artworks/{$artwork->id}/edit")
+        ->assertStatus(200);
+});
+
+test('authenticated admin can access category create and edit pages', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->create();
+
+    $this->actingAs($user)
+        ->get('/admin/categories/create')
+        ->assertStatus(200);
+
+    $this->actingAs($user)
+        ->get("/admin/categories/{$category->id}/edit")
+        ->assertStatus(200);
+});

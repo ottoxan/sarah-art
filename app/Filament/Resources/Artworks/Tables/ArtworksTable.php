@@ -21,7 +21,7 @@ class ArtworksTable
             ->columns([
                 ImageColumn::make('image')
                     ->label('Thumbnail')
-                    ->state(fn (Artwork $record): string => $record->image_url)
+                    ->state(fn (Artwork $record): string => url($record->image_url))
                     ->circular(),
 
                 TextColumn::make('name')
